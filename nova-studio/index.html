@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Frontier — Project Nova Studio</title>
+<meta name="description" content="Nova Frontier is an original science-fiction game universe by Project Nova Studio — stations, Wardens, and a story told across seasons. Coming 2028.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Exo+2:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box }
+  :root{
+    --bg:#05060F; --bg2:#0A0D1F; --panel:#0D1126; --line:#232A4D;
+    --ink:#E8EAF6; --muted:#9AA3C7; --cyan:#22D3EE; --violet:#8B5CF6; --gold:#C9A227;
+  }
+  html{ scroll-behavior:smooth }
+  body{ background:var(--bg); color:var(--ink); font-family:"Exo 2",system-ui,sans-serif; line-height:1.65;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 68% 8%, #fff6 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 84% 34%, #fff9 50%, transparent 51%),
+      radial-gradient(1px 1px at 33% 64%, #fff5 50%, transparent 51%),
+      radial-gradient(1px 1px at 52% 88%, #fff6 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 92% 76%, #fff7 50%, transparent 51%),
+      radial-gradient(1px 1px at 5% 82%, #fff5 50%, transparent 51%),
+      radial-gradient(900px 480px at 85% -10%, #8B5CF622, transparent 60%),
+      radial-gradient(800px 500px at 8% 30%, #22D3EE14, transparent 60%);
+  }
+  .wrap{ max-width:1060px; margin:0 auto; padding:0 22px }
+  header{ position:sticky; top:0; z-index:10; background:#05060fd9; backdrop-filter:blur(8px); border-bottom:1px solid var(--line) }
+  .nav{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; flex-wrap:wrap }
+  .brand{ font-family:Cinzel,serif; font-weight:800; letter-spacing:.14em; color:var(--ink); text-decoration:none; font-size:17px }
+  .brand span{ color:var(--cyan) }
+  .nav nav{ display:flex; gap:20px; flex-wrap:wrap }
+  .nav nav a{ color:var(--muted); text-decoration:none; font-size:13px; letter-spacing:.12em; text-transform:uppercase; font-weight:600 }
+  .nav nav a:hover{ color:var(--cyan) }
+  .hero{ padding:96px 0 72px; text-align:center }
+  .studio{ letter-spacing:.34em; text-transform:uppercase; color:var(--gold); font-weight:700; font-size:13px }
+  h1{ font-family:Cinzel,serif; font-size:clamp(44px,8vw,84px); line-height:1.04; margin:18px 0 6px; font-weight:800;
+      background:linear-gradient(180deg,#fff, #B9C4FF 55%, #7C8CF8); -webkit-background-clip:text; background-clip:text; color:transparent }
+  .tagline{ font-family:Cinzel,serif; letter-spacing:.3em; color:var(--cyan); font-size:clamp(13px,2.4vw,17px); margin-bottom:26px }
+  .hero p.lede{ max-width:640px; margin:0 auto; color:var(--muted); font-size:18px }
+  .hero .when{ margin-top:30px; display:inline-block; border:1px solid var(--line); background:var(--panel);
+    padding:9px 20px; border-radius:999px; letter-spacing:.18em; font-size:13px; text-transform:uppercase; color:var(--ink) }
+  .hero .when b{ color:var(--gold) }
+  section{ padding:56px 0 8px }
+  .kicker{ letter-spacing:.3em; text-transform:uppercase; color:var(--violet); font-size:12px; font-weight:700 }
+  h2{ font-family:Cinzel,serif; font-size:clamp(28px,4.4vw,40px); margin:10px 0 14px }
+  .lead{ color:var(--muted); max-width:720px; font-size:17px }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-top:26px }
+  .card{ background:linear-gradient(180deg,var(--panel),var(--bg2)); border:1px solid var(--line); border-radius:14px; padding:24px }
+  .card .role{ letter-spacing:.22em; text-transform:uppercase; font-size:11px; color:var(--cyan); font-weight:700 }
+  .card h3{ font-family:Cinzel,serif; font-size:21px; margin:8px 0 8px }
+  .card p{ color:var(--muted); font-size:15.5px }
+  .card.violet .role{ color:var(--violet) }
+  .card.gold .role{ color:var(--gold) }
+  .modes{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:26px }
+  .mode{ border:1px solid var(--line); border-radius:14px; padding:22px; background:#0A0D1F99 }
+  .mode h3{ font-family:Cinzel,serif; letter-spacing:.08em; font-size:18px; margin-bottom:6px }
+  .mode p{ color:var(--muted); font-size:15px }
+  footer{ border-top:1px solid var(--line); margin-top:72px; padding:34px 0 44px; color:var(--muted); font-size:14px }
+  footer .wrap{ display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap }
+  footer a{ color:var(--cyan); text-decoration:none }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">PROJECT <span>NOVA</span> STUDIO</a>
+    <nav>
+      <a href="#universe">The Universe</a>
+      <a href="#story">The Story</a>
+      <a href="#wardens">Wardens</a>
+      <a href="#factions">Factions</a>
+      <a href="#game">The Game</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <p class="studio">Project Nova Studio presents</p>
+    <h1>NOVA FRONTIER</h1>
+    <p class="tagline">THE FRONTIER IS YOURS</p>
+    <p class="lede">An original science-fiction game universe — orbital stations, capital fleets,
+    giant Warden guardians, and a story told across seasons, where every command is yours.</p>
+    <p class="when">Coming <b>2028</b> · In development in Unreal Engine 5</p>
+  </div>
+
+  <section id="universe" class="wrap">
+    <span class="kicker">The Universe</span>
+    <h2>A frontier of stations, cities and fleets.</h2>
+    <p class="lead">At its heart stands Orion, the capital world, ringed by the great Orion Council Station —
+    a 120-kilometre stronghold of chambers, shipyards and shield arrays. Below, the capital city rises around the
+    Titan Spire and its ring gate, defended by ultra cannons, lit by cyan and violet light beneath a ringed sky.
+    Beyond Orion: many planets, many cities, each its own.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="role">The Capital</span>
+        <h3>Orion &amp; the Council Station</h3>
+        <p>The seat of the Orion Council — the heart of unity, and the stronghold no one answers above.</p>
+      </article>
+      <article class="card violet">
+        <span class="role">The Fleets</span>
+        <h3>Capital ships at true scale</h3>
+        <p>Dreadnoughts, carriers and titans kilometres long, crewed by tens of thousands — built as real machines, not props.</p>
+      </article>
+      <article class="card gold">
+        <span class="role">The Cities</span>
+        <h3>Worlds that are lived in</h3>
+        <p>Obelisk towers, energy-lit districts and planetary defences — every planet's city designed as its own place.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="story" class="wrap">
+    <span class="kicker">The Story</span>
+    <h2>Told across seasons.</h2>
+    <p class="lead">Nova Frontier's campaign unfolds season by season — a station crisis, a sealed entity,
+    and the long shadow of the Overlord.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="role">Season 1</span>
+        <h3>The Station Crisis</h3>
+        <p>Rebuild and defend the great station while political distrust spreads through the Council — and the Grand Sovereign watches.</p>
+      </article>
+      <article class="card violet">
+        <span class="role">Season 2</span>
+        <h3>Veyrath</h3>
+        <p>A purple entity named Veyrath lies sealed inside Councilman Darius Veyne — and Lord Vaelkor emerges.</p>
+      </article>
+      <article class="card gold">
+        <span class="role">Season 3 and beyond</span>
+        <h3>The Overlord Arc</h3>
+        <p>The Overlord's storyline spans seasons — the largest shadow over the frontier, still unfolding.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="wardens" class="wrap">
+    <span class="kicker">The Warden Program</span>
+    <h2>Giant guardians.</h2>
+    <p class="lead">The Wardens are colossal guardian robots — the frontier's last line of defence, standing watch
+    over its stations and cities. Among them: <b style="color:var(--ink)">NF-G03, "Warden Aegis."</b></p>
+  </section>
+
+  <section id="factions" class="wrap">
+    <span class="kicker">Factions</span>
+    <h2>Choose where you stand.</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="role">Government</span>
+        <h3>The Orion Council</h3>
+        <p>The government of the capital world. "The Council answers to no one."</p>
+      </article>
+      <article class="card">
+        <span class="role">Fleet</span>
+        <h3>Galactic Defense Fleet</h3>
+        <p>The frontier's shield, flying under one motto: "Unity. Honor. Defense."</p>
+      </article>
+      <article class="card">
+        <span class="role">Coalition</span>
+        <h3>Eastern Lords — Frontier Coalition</h3>
+        <p>"We do not seek domination. We defend order. We strike as one."</p>
+      </article>
+      <article class="card violet">
+        <span class="role">The Enemy</span>
+        <h3>Shadow Dominion</h3>
+        <p>The Overlord's fleet — dark gunmetal hulls burning with purple light.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="game" class="wrap">
+    <span class="kicker">The Game</span>
+    <h2>Simulation, at cinematic scale.</h2>
+    <p class="lead">Realistic spaceflight, real ship damage and engineering, fleet command and large-scale combat —
+    a full game: a seasonal campaign, player-versus-player battles, and a sandbox that is yours to command.</p>
+    <div class="modes">
+      <div class="mode"><h3>CAMPAIGN</h3><p>The seasonal story — the station crisis, Veyrath, and the Overlord arc.</p></div>
+      <div class="mode"><h3>PVP</h3><p>Multiplayer battles — ship combat and ground combat against other commanders.</p></div>
+      <div class="mode"><h3>SANDBOX</h3><p>Free mode — create battles, spawn units, and explore the frontier your way.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Project Nova Studio. Nova Frontier created by <b style="color:var(--ink)">Jakob</b>.</p>
+    <p><a href="https://ferrumfoundry.github.io/foundry/">Ferrum</a> · <a href="https://ferrumfoundry.github.io/the-spark/">The Spark</a></p>
+  </div>
+</footer>
+</body>
+</html>
