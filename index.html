@@ -1,218 +1,307 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ferrum — AI teammates for everything you build.</title>
-<link rel="icon" href="assets/ferrum-dragon-shield.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0B0B0E; --bg2:#121218; --card:#16161D; --ink:#F5F1E8; --muted:#A79E8D;
-  --gold:#C9A227; --gold2:#E8C766; --line:#26262F; --red:#E11D48; --violet:#7C3AED;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;font-size:17px;line-height:1.55}
-h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.02;letter-spacing:-.01em}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-section{padding:96px 0}
-.btn{display:inline-block;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
-.btn:hover{transform:translateY(-2px)}
-.btn--gold{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#171106}
-.btn--ghost{border:1px solid #3A3A46;color:var(--ink);background:transparent}
-.btn--ghost:hover{border-color:var(--gold)}
-/* nav */
-.nav{position:sticky;top:0;z-index:10;background:rgba(11,11,14,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav__in{display:flex;align-items:center;gap:28px;padding-top:14px;padding-bottom:14px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Archivo";font-weight:900;font-size:23px;letter-spacing:.14em}
-.brand img{width:38px;height:38px;border-radius:9px;object-fit:cover}
-.nav__links{display:flex;gap:24px;list-style:none;margin-left:auto}
-.nav__links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
-.nav__links a:hover{color:var(--gold2)}
-.mocktag{background:var(--gold);color:#171106;font-weight:800;font-size:11px;letter-spacing:.1em;padding:4px 10px;border-radius:999px;text-transform:uppercase}
-/* hero */
-.hero{padding:110px 0 84px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 380px at 78% -60px,rgba(201,162,39,.20),transparent 65%),radial-gradient(620px 340px at 8% 110%,rgba(124,58,237,.14),transparent 65%)}
-.hero__in{position:relative}
-.hero .shield{width:84px;height:84px;border-radius:18px;object-fit:cover;margin-bottom:30px;box-shadow:0 18px 44px rgba(201,162,39,.25)}
-.hero h1{font-size:clamp(46px,7.4vw,86px);font-weight:900;max-width:900px;margin:18px 0 22px}
-.goldgrad{background:linear-gradient(100deg,var(--gold),var(--gold2),#FFF3C4,var(--gold));background-size:220% 220%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--muted);font-size:20px;max-width:640px;margin-bottom:32px}
-.hero__cta{display:flex;gap:12px;flex-wrap:wrap}
-.newspill{display:inline-flex;gap:10px;align-items:center;margin-top:38px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:9px 18px 9px 10px;text-decoration:none;font-weight:600;font-size:15px;transition:border-color .2s}
-.newspill:hover{border-color:var(--gold)}
-.newspill b{background:var(--gold);color:#171106;border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.08em}
-/* product rows */
-.rows{border-top:1px solid var(--line);margin-top:44px}
-.prow{display:grid;grid-template-columns:250px 1fr auto;gap:26px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s,padding-left .2s}
-.prow:hover{background:var(--bg2);padding-left:20px}
-.prow .pname{font-family:"Archivo";font-weight:800;font-size:19px;letter-spacing:.06em}
-.prow .pname small{display:block;color:var(--gold);font-size:12.5px;letter-spacing:.22em;margin-top:5px}
-.prow p{color:var(--muted);max-width:640px}
-.prow .arrow{font-size:26px;color:var(--gold);transition:transform .2s}
-.prow:hover .arrow{transform:translateX(6px)}
-.sec-head h2{font-size:clamp(34px,5vw,54px);font-weight:800;margin:14px 0 12px;max-width:760px}
-.sec-head p{color:var(--muted);font-size:19px;max-width:640px}
-/* news */
-.news{border-top:1px solid var(--line);margin-top:40px}
-.nrow{display:grid;grid-template-columns:170px 130px 1fr auto;gap:22px;align-items:baseline;padding:22px 10px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
-.nrow:hover{background:var(--bg2)}
-.nrow .date{color:var(--muted);font-size:14.5px;font-weight:600}
-.nrow .cat{color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-.nrow h3{font-size:20px;font-weight:700}
-.nrow .arrow{color:var(--gold)}
-/* stats */
-.statsband{background:linear-gradient(160deg,#141019,#0B0B0E 55%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
-.stat b{display:block;font-family:"Archivo";font-size:clamp(38px,4.6vw,56px);font-weight:900;color:var(--gold2)}
-.stat span{color:var(--muted);font-weight:600;font-size:15px}
-/* org cards */
-.org{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
-.ocard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;transition:transform .22s,border-color .22s}
-.ocard:hover{transform:translateY(-5px);border-color:var(--gold)}
-.ocard h3{font-size:26px;margin-bottom:10px}
-.ocard p{color:var(--muted);margin-bottom:20px}
-/* get started */
-.start{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
-.scol{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px}
-.scol h3{font-size:23px;margin-bottom:6px}
-.scol>p{color:var(--muted);margin-bottom:18px}
-.scol ul{list-style:none;display:grid;gap:11px}
-.scol li{padding-left:26px;position:relative;color:#D9D2C2}
-.scol li::before{content:"—";position:absolute;left:0;color:var(--gold);font-weight:800}
-.scol .btn{margin-top:24px}
-/* footer */
-footer{border-top:1px solid var(--line);padding:40px 0 50px;color:var(--muted);font-size:14.5px}
-.foot{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-/* animations */
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@keyframes popIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.goldgrad{animation:gradShift 7s ease infinite}
-.hero .shield{animation:floaty 5s ease-in-out infinite}
-.hero__in>*{animation:popIn .8s cubic-bezier(.2,.8,.25,1) both}
-.hero__in>*:nth-child(2){animation-delay:.1s}.hero__in>*:nth-child(3){animation-delay:.2s}
-.hero__in>*:nth-child(4){animation-delay:.3s}.hero__in>*:nth-child(5){animation-delay:.4s}
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){*{animation-duration:.01s !important;animation-iteration-count:1 !important;transition-duration:.01s !important}}
-@media(max-width:860px){
-  .prow{grid-template-columns:1fr;gap:8px}.prow .arrow{display:none}
-  .nrow{grid-template-columns:1fr;gap:4px}.nrow .arrow{display:none}
-  .stats{grid-template-columns:1fr 1fr}.org,.start{grid-template-columns:1fr}
-  .nav__links{display:none}section{padding:64px 0}
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferrum — One company, built by Jakob</title>
+<meta name="description" content="Ferrum is one company, built by Jakob: technology, bowling, a phone company, and a school program. Home of Ironworks, The Spark, Echo, and Ferrum Cloud.">
+<link rel="icon" type="image/jpeg" href="assets/ferrum-dragon-shield.jpg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/CormorantGaramond.woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<script>document.documentElement.classList.add('js'); if(new URLSearchParams(location.search).has('reveal')){var st=document.createElement('style');st.textContent='.rv{opacity:1!important;transform:none!important}';document.head.appendChild(st);}</script>
 
-<header class="nav"><div class="wrap nav__in">
-  <a class="brand" href="#top"><img src="assets/ferrum-dragon-shield.jpg" alt="">FERRUM</a>
-  <ul class="nav__links">
-    <li><a href="#products">Products</a></li><li><a href="#news">News</a></li>
-    <li><a href="#org">For business</a></li><li><a href="#start">Get started</a></li><li><a href="#company">Company</a></li>
-  </ul>
-  <a class="btn btn--gold" href="#start" style="padding:10px 20px;font-size:15px">Try The Spark</a>
-</div></header>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<nav class="topnav">
+  <a class="brandmark" href="#top" aria-label="Ferrum — back to top">
+    <img src="assets/ferrum-dragon-shield.jpg" alt="" width="34" height="34">
+    <span>FERRUM</span>
+  </a>
+  <div class="navlinks">
+    <a href="#company">The Company</a>
+    <a href="#technology">Technology</a>
+    <a href="#ais">The AIs</a>
+    <a href="#building">Being Built Now</a>
+    <a class="ext" href="https://github.com/ferrumfoundry" target="_blank" rel="noopener">GitHub</a>
+    <a class="ext" href="https://x.com/FerrumFoundry" target="_blank" rel="noopener">X</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-atmos" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+  </div>
+
+  <p class="hero-kicker reveal">Our own work &middot; Under our own name</p>
+
+  <div class="stage reveal">
+    <span class="halo" aria-hidden="true"></span>
+    <span class="ring ring-a" aria-hidden="true"></span>
+    <span class="ring ring-b" aria-hidden="true"></span>
+    <span class="sheen" aria-hidden="true"></span>
+    <img class="shield" src="assets/ferrum-dragon-shield.jpg" alt="Ferrum — the golden dragon shield" width="900" height="900">
+  </div>
+
+  <h1 class="wordmark reveal" style="--d:.08s">FERRUM</h1>
+  <p class="tagline reveal" style="--d:.16s">One company, built by Jakob — technology, bowling, a phone company,<br class="wide"> and a school program.</p>
+
+  <div class="rule reveal" style="--d:.22s" aria-hidden="true"><span></span></div>
+
+  <div class="hero-links reveal" style="--d:.28s">
+    <a class="btn" href="#building">Ironworks — the platform</a>
+    <a class="btn ghost" href="https://ferrumfoundry.github.io/the-spark/" target="_blank" rel="noopener">The Spark — December 22</a>
+  </div>
+
+  <a class="scroll-cue" href="#statement" aria-label="Scroll down to the statement">
+    <span class="cue-word">Scroll</span>
+    <span class="cue-line"><i></i></span>
+  </a>
+</header>
 
 <main>
-<!-- HERO -->
-<section class="hero" id="top"><div class="wrap hero__in">
-  <img class="shield" src="assets/ferrum-dragon-shield.jpg" alt="Ferrum dragon shield">
-  <div>
-    <span class="kicker">Build faster</span>
-    <h1>AI teammates for <span class="goldgrad">everything you build.</span></h1>
-    <p>Ask, build, create, and get real work done with Ferrum. Teammates with their own computer, their own tools, and a record of everything they do.</p>
-    <div class="hero__cta"><a class="btn btn--gold" href="#products">Meet the products</a><a class="btn btn--ghost" href="#org">Ferrum for business</a></div>
-    <a class="newspill" href="#news"><b>NEW</b> The Spark launches December 22, 2026 <span aria-hidden="true">→</span></a>
-  </div>
-</div></section>
 
-<!-- PRODUCTS -->
-<section id="products" style="padding-top:20px"><div class="wrap">
-  <div class="sec-head rv"><span class="kicker">Ferrum, everywhere</span>
-    <h2>Super teammates. For every kind of work.</h2></div>
-  <div class="rows">
-    <a class="prow rv" href="https://ferrumfoundry.github.io/the-spark/"><span class="pname">THE SPARK<small>CHAT · TEAM</small></span>
-      <p>Three AI teammates — Onyx, Rune and Talon — who take your brief, do the work on their own real computer, and report back with the record.</p><span class="arrow">→</span></a>
-    <a class="prow rv" href="#start"><span class="pname">IRONWORKS<small>AGENTS</small></span>
-      <p>A new kind of colleague: a five-member agent team — Echo, Ember, Forge, Ledger and Anvil — with roles, tools, and work handed between them.</p><span class="arrow">→</span></a>
-    <a class="prow rv" href="#start"><span class="pname">FERRUM CODE<small>CODE</small></span>
-      <p>An AI dev desk that plans, edits and ships code with you — Ferrum's own builder, working the way a teammate would.</p><span class="arrow">→</span></a>
-    <a class="prow rv" href="#start"><span class="pname">ONYX<small>VOICE · PHONE</small></span>
-      <p>An agent that makes and takes calls in its own voice, on its own phone line, on your behalf — with the memory and the record attached.</p><span class="arrow">→</span></a>
-  </div>
-</div></section>
+  <section class="statement reveal" id="statement">
+    <p class="big">Ferrum builds things that work for people.</p>
+    <p class="detail">Computers and AI on one side, bowling balls on another, phones and classrooms
+    after that — every part of Ferrum is designed, built, and run the same way: our own work, under our own name.</p>
+  </section>
 
-<!-- NEWS -->
-<section id="news" class="rv" style="padding-top:10px"><div class="wrap">
-  <div class="sec-head rv"><span class="kicker">Latest news</span><h2>Shipping the frontier.</h2></div>
-  <div class="news">
-    <a class="nrow rv" href="https://ferrumfoundry.github.io/the-spark/"><span class="date">Dec 22, 2026</span><span class="cat">Product</span><h3>The Spark launches — the team reports for work</h3><span class="arrow">→</span></a>
-    <a class="nrow rv" href="https://ferrumfoundry.github.io/the-spark/spark-terminal.html"><span class="date">Nov 30, 2026</span><span class="cat">Product</span><h3>Spark Terminal v1.1.0 — every model, one terminal</h3><span class="arrow">→</span></a>
-    <a class="nrow rv" href="#news"><span class="date">Nov 28, 2026</span><span class="cat">Company</span><h3>Ironworks enters Codegeist 2026, deployed to production</h3><span class="arrow">→</span></a>
-    <a class="nrow rv" href="#news"><span class="date">Nov 27, 2026</span><span class="cat">Company</span><h3>The original Echo models retire — the Sparks take over</h3><span class="arrow">→</span></a>
-  </div>
-</div></section>
+  <!-- ================= THE COMPANY ================= -->
+  <section class="chapter wrap" aria-labelledby="company">
+    <div class="chapter-head reveal">
+      <p class="kicker" id="company">The Company</p>
+      <h2 class="chapter-title">One company, four crafts.</h2>
+    </div>
 
-<!-- STATS -->
-<section class="statsband"><div class="wrap">
-  <div class="sec-head rv"><span class="kicker">Powered by Ferrum Cloud</span>
-    <h2>Real work, at Ferrum scale.</h2>
-    <p>Every Ferrum teammate runs on Ferrum Cloud — its own computer, its own service, contained by design.</p></div>
-  <div class="stats">
-    <div class="stat rv"><b>3</b><span>Sparks on the team — Onyx, Rune, Talon</span></div>
-    <div class="stat rv"><b>5</b><span>Ironworks teammates, each with a job</span></div>
-    <div class="stat rv"><b>10</b><span>Ferrum models in the Ferrum Runner</span></div>
-    <div class="stat rv"><b>1</b><span>Cloud computer per team — watch it live</span></div>
-  </div>
-</div></section>
+    <div class="erows">
+      <article class="erow reveal">
+        <span class="num" aria-hidden="true">01</span>
+        <div class="ehead">
+          <h3 class="ename">Ferrum Technology</h3>
+          <p class="etag">Computers · AI · Software</p>
+        </div>
+        <p class="ebody">Ferrum Computer and the platform, the AI assistants, Ferrum's own
+        graphics cards and game engine, and Ferrum Cloud.</p>
+      </article>
+      <article class="erow reveal">
+        <span class="num" aria-hidden="true">02</span>
+        <div class="ehead">
+          <h3 class="ename">Ferrum Bowling</h3>
+          <p class="etag">Bowling</p>
+        </div>
+        <p class="ebody">Ferrum's bowling company — the balls and the game, built with the same
+        care as the computers.</p>
+      </article>
+      <article class="erow reveal">
+        <span class="num" aria-hidden="true">03</span>
+        <div class="ehead">
+          <h3 class="ename">Ferrum Phone Company</h3>
+          <p class="etag">Phones</p>
+        </div>
+        <p class="ebody">Ferrum's own phone company — phones and service under the Ferrum name.</p>
+      </article>
+      <article class="erow reveal">
+        <span class="num" aria-hidden="true">04</span>
+        <div class="ehead">
+          <h3 class="ename">The School Program</h3>
+          <p class="etag">Education</p>
+        </div>
+        <p class="ebody">Ferrum Classbook brings Ferrum's technology into schools — one simple
+        program for the classroom.</p>
+      </article>
+    </div>
+  </section>
 
-<!-- ORG -->
-<section id="org"><div class="wrap">
-  <div class="sec-head rv"><span class="kicker">Enterprise &amp; teams</span><h2>Ferrum for your organization.</h2></div>
-  <div class="org">
-    <article class="ocard rv"><h3>Spark Seats</h3>
-      <p>For businesses: a seat for each person, every seat with the same judge, approval cards and record — pay as you go, no usage limit.</p>
-      <a class="btn btn--gold" href="#start">Explore Spark Seats</a></article>
-    <article class="ocard rv"><h3>The team plan</h3>
-      <p>All three Sparks under one subscription — plus Nova Studios, Ferrum's gaming studio, included in the same subscription.</p>
-      <a class="btn btn--ghost" href="#start">Explore the team plan</a></article>
-  </div>
-</div></section>
+  <!-- ================= TECHNOLOGY ================= -->
+  <section class="chapter wrap" aria-labelledby="technology">
+    <div class="chapter-head reveal">
+      <p class="kicker" id="technology">Technology</p>
+      <h2 class="chapter-title">Built on Ferrum's own ground.</h2>
+    </div>
 
-<!-- GET STARTED -->
-<section id="start" style="padding-top:10px"><div class="wrap">
-  <div class="sec-head rv"><span class="kicker">Get started</span><h2>Choose how to get started.</h2></div>
-  <div class="start">
-    <div class="scol rv"><h3>Start on your own — free.</h3><p>During setup you choose one Spark as your personal agent:</p>
-      <ul><li>100 tokens a day</li><li>Up to 2 hours on the cloud computer a day</li><li>Both reset every morning</li><li>A limited, restricted feature set to start</li></ul>
-      <a class="btn btn--gold" href="#top">Start free at launch</a></div>
-    <div class="scol rv"><h3>Get more with Spark Seats.</h3><p>For companies that need more than self-serve:</p>
-      <ul><li>Pay as you go — no usage limit</li><li>All the tools a business needs</li><li>Owner admin view and a shared company workspace</li><li>Priority help tickets</li></ul>
-      <a class="btn btn--ghost" href="#top">Talk to Ferrum</a></div>
-  </div>
-</div></section>
+    <div class="feat-grid">
+      <article class="feat feat-wide reveal">
+        <p class="etag">Ferrum's own cloud</p>
+        <h3 class="fname">Ferrum Cloud</h3>
+        <p class="fbody">Ferrum's own cloud service — browser-first, so the team computer opens
+        in a plain web browser. Built because Ferrum's team should run on Ferrum's ground,
+        with no one else's platform in between.</p>
+      </article>
+      <article class="feat reveal" style="--d:.1s">
+        <p class="etag">The machine</p>
+        <h3 class="fname">Ferrum Computer</h3>
+        <p class="fbody">Ferrum's own computer — the machine the whole platform runs on, and the
+        bench the AI team works at.</p>
+      </article>
+    </div>
+
+    <div class="irows">
+      <article class="irow reveal">
+        <div class="ihead">
+          <h3 class="iname">Ferrum Code</h3>
+          <p class="etag">Coding tool</p>
+        </div>
+        <p class="ibody">Ferrum's coding workspace — build with Echo Core at the desk, paired
+        with your phone.</p>
+      </article>
+      <article class="irow reveal">
+        <div class="ihead">
+          <h3 class="iname">Ferrum Connect</h3>
+          <p class="etag">Social platform</p>
+        </div>
+        <p class="ibody">Ferrum's own social platform — verified members only, with the Sparks
+        inside as a premium feature.</p>
+      </article>
+      <article class="irow reveal">
+        <div class="ihead">
+          <h3 class="iname">SoftGPU</h3>
+          <p class="etag">Graphics cards, in software</p>
+        </div>
+        <p class="ibody">Ferrum's graphics cards built in software — made for real games, at
+        full game quality. The Gen 2 card and the Spark line carry Ferrum's rendering work.</p>
+      </article>
+      <article class="irow reveal">
+        <div class="ihead">
+          <h3 class="iname">Nova Nexus 3</h3>
+          <p class="etag">Ferrum's own game engine</p>
+        </div>
+        <p class="ibody">Ferrum's own game engine, written in-house — textures, graphics-card
+        detection, and a direct line to Echo for diagnosing engine faults.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= THE AIS ================= -->
+  <section class="chapter wrap" aria-labelledby="ais">
+    <div class="chapter-head reveal">
+      <p class="kicker" id="ais">The Cast</p>
+      <h2 class="chapter-title">The AIs</h2>
+    </div>
+
+    <div class="echo-feature">
+      <article class="reveal">
+        <p class="etag">Ferrum's AI assistant</p>
+        <h3 class="echo-name">Echo</h3>
+        <p class="echo-body">Designed and built by Jakob. Echo is Ferrum's own AI — it runs on
+        Ferrum's ground and hosts the Ironworks team.</p>
+      </article>
+      <aside class="roster reveal" style="--d:.12s" aria-label="The Ironworks team">
+        <p class="roster-title">The Ironworks Team</p>
+        <ul>
+          <li><span class="rname">Echo</span><span class="rrole">Host</span></li>
+          <li><span class="rname">Ember</span><span class="rrole">Scout</span></li>
+          <li><span class="rname">Forge</span><span class="rrole">Architect</span></li>
+          <li><span class="rname">Ledger</span><span class="rrole">Analyst</span></li>
+          <li><span class="rname">Anvil</span><span class="rrole">Code Desk</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="erows cast-rows">
+      <article class="erow reveal">
+        <div class="ehead">
+          <h3 class="ename">Jarvis</h3>
+          <p class="etag">Assistant · In development</p>
+        </div>
+        <p class="ebody">Ferrum's assistant for Linux and phone — in development.</p>
+      </article>
+      <article class="erow reveal">
+        <div class="ehead">
+          <h3 class="ename">Onyx &amp; Bluey</h3>
+          <p class="etag">Companions</p>
+        </div>
+        <p class="ebody">Onyx, the app-and-brain companion — and Bluey, the gaming companion who
+        helps design in Blender, Roblox Studio, and Unreal Engine 5.</p>
+      </article>
+      <article class="erow reveal">
+        <div class="ehead">
+          <h3 class="ename">Ultron &amp; Ferron</h3>
+          <p class="etag">In development</p>
+        </div>
+        <p class="ebody">Ultron, a desktop assistant for Windows, is in development. Ferron lives
+        in the Ferrum Spark keychain gadget.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= BEING BUILT NOW ================= -->
+  <section class="chapter wrap" aria-labelledby="building">
+    <div class="chapter-head reveal">
+      <p class="kicker" id="building">In Production</p>
+      <h2 class="chapter-title">Being Built Now</h2>
+    </div>
+
+    <div class="premiere">
+      <article class="spark-block reveal">
+        <div class="spark-atmos" aria-hidden="true"></div>
+        <p class="etag light">Premieres</p>
+        <p class="spark-date">December&nbsp;22</p>
+        <p class="spark-year">MMXXVI · 2026</p>
+        <h3 class="spark-name">The Spark</h3>
+        <p class="fbody">Three rented AI teammates — Onyx, Rune and Talon — who chat with you and
+        do real work on a real Ferrum Cloud computer. Black Friday sale: $45 a month for all three
+        in The Spark app (regularly $60), or $15 a month for one Spark inside Ironworks
+        (regularly $20) — sale prices hold until after Christmas. Subscriptions aren't open yet — nobody is
+        charged until they are.</p>
+        <a class="btn ghost" href="https://ferrumfoundry.github.io/the-spark/" target="_blank" rel="noopener">Visit The Spark site &rarr;</a>
+      </article>
+
+      <article class="iron-panel reveal" style="--d:.12s">
+        <p class="etag">Five AIs · One computer · Early access</p>
+        <h3 class="fname">Ironworks</h3>
+        <p class="fbody">A team of five AI teammates — Echo, Ember, Forge, Ledger and Anvil —
+        working together on one computer, studying products and building Ferrum's own versions
+        of them. Early access now; the beta opens at the end of November 2026.</p>
+      </article>
+    </div>
+
+    <div class="bignum-rows">
+      <article class="brow reveal">
+        <span class="btoken" aria-hidden="true">FERR</span>
+        <div class="bmain">
+          <h3 class="bname">Ferrum Coin</h3>
+          <p class="etag">FERR · Live on Base</p>
+          <p class="bbody">Ferrum's own coin, FERR — live on Base mainnet.</p>
+        </div>
+      </article>
+      <article class="brow reveal">
+        <span class="btoken" aria-hidden="true">2028</span>
+        <div class="bmain">
+          <h3 class="bname">Nova Frontier</h3>
+          <p class="etag">Project Nova Studio · Coming 2028</p>
+          <p class="bbody">An original science-fiction game universe by Project Nova Studio —
+          stations, Wardens, and a story told across seasons.</p>
+        </div>
+      </article>
+      <article class="irow reveal">
+        <div class="ihead">
+          <h3 class="iname">Nanotechnology for Healthcare</h3>
+          <p class="etag">Research</p>
+        </div>
+        <p class="ibody">Ferrum's research into nanotechnology for people's health — aimed at
+        preventing and handling heart attacks and more. Early research, done carefully.</p>
+      </article>
+    </div>
+  </section>
+
 </main>
 
-<footer id="company"><div class="wrap foot">
-  <span><b style="color:var(--ink)">FERRUM</b> — AI experiences, built to work together.</span>
-  <span>© 2026 Ferrum · Founded by Jakob, CEO</span>
-</div></footer>
+<footer>
+  <div class="rule foot-rule" aria-hidden="true"><span></span></div>
+  <img class="footshield" src="assets/ferrum-dragon-shield.jpg" alt="" width="64" height="64">
+  <div class="fb">FERRUM</div>
+  <div class="footlinks">
+    <a href="#building">Ironworks</a>
+    <a href="https://ferrumfoundry.github.io/the-spark/" target="_blank" rel="noopener">The Spark</a>
+    <a href="https://github.com/ferrumfoundry" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://x.com/FerrumFoundry" target="_blank" rel="noopener">X</a>
+  </div>
+  <p class="credit">Ferrum builds things that work for people.<br>Created by Jakob.</p>
+</footer>
 
-<script>
-(function(){
-  var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.1});
-  els.forEach(function(e){io.observe(e);});
-  setTimeout(function(){els.forEach(function(e){e.classList.add('in')});},4000);
-})();
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>
