@@ -95,7 +95,7 @@
     return null;
   }
   function fallbackAnswer(text){
-    return localAnswer(text) || "I'm having trouble reaching my full answers right now, but I can still help with common questions — try asking about plans, prices, the free plan, cancellations, refunds, or old app versions. For anything else, email thesparksbyferrum@gmail.com and someone will get back to you.";
+    return localAnswer(text) || "I'm sorry, I don't have information on that, and I don't want to guess. I answer from Ferrum's guidelines — plans, prices, the free plan, cancellations, refunds, age groups, or old app versions — so try one of those, or email thesparksbyferrum@gmail.com and a person will review it for you.";
   }
   function probe(){post({text:""},30000).then(function(r){return r.json();}).then(function(){setDown(false);}).catch(function(){setDown(true);});}
   form.addEventListener("submit",function(e){e.preventDefault();var text=input.value.trim();if(!text)return;add(text,"user");history.push({role:"user",content:text});input.value="";var local=localAnswer(text);if(local&&/^(hi|hello|hey|hiya|yo|good |thanks|thank|thx|bye|goodbye)/i.test(text.trim())){add(local,"agent");history.push({role:"assistant",content:local});input.focus();return;}send.disabled=true;var wait=add("One moment…","agent");
