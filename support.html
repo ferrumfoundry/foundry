@@ -65,13 +65,45 @@
   function add(t,who){var d=document.createElement("div");d.className="msg "+(who==="user"?"msg--user":"msg--agent");d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
   function post(body,ms){var c=new AbortController();var t=setTimeout(function(){c.abort();},ms);return fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:c.signal}).finally(function(){clearTimeout(t);});}
   function setDown(down){if(down){banner.style.display="block";status.textContent="Temporarily down for maintenance — email still works";if(!probeTimer)probeTimer=setInterval(probe,60000);}else{banner.style.display="none";status.textContent="Ferrum's Help Center assistant · an AI · answers right away";if(probeTimer){clearInterval(probeTimer);probeTimer=null;}}}
+
+  function localAnswer(text){
+    var t = text.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+    if (/^(hi|hello|hey|hiya|yo|good morning|good afternoon|good evening|hi there|hello there|hey there)$/.test(t))
+      return "Hi, I'm Alex from Ferrum Support. How can I help?";
+    if (/^(thanks|thank you|thx|ok thanks|great thanks)$/.test(t))
+      return "You're welcome. Anything else I can help with?";
+    if (/^(bye|goodbye|see you|see ya)$/.test(t))
+      return "Goodbye for now — come back any time you need help.";
+    if (/\b(who are you|your name|are you human|are you ai|are you an ai)\b/.test(t))
+      return "Hi, I'm Alex from Ferrum Support — an AI assistant, not a human. I answer from Ferrum's published policies and escalate to a person when I don't know.";
+    if (/\b(free plan|free tier|is it free)\b/.test(t))
+      return "The free plan includes 100 tokens a day and up to 2 hours of cloud computer a day, resetting every morning, with a limited feature set. You choose one Spark as your personal agent during setup.";
+    if (/\b(price|prices|cost|how much|plans|subscription)\b/.test(t))
+      return "Plans: Free (100 tokens/day + 2 hours cloud computer/day), $20/month (100 tokens/day + 3 hours/day), and $60/month (300 tokens/day + up to 20 hours/day). Sale prices may apply — check the pricing page for current numbers.";
+    if (/\b(cancel|cancellation|unsubscribe)\b/.test(t))
+      return "You can cancel anytime — there is never a cancellation fee, and access runs to the end of your paid month.";
+    if (/\b(refund|money back)\b/.test(t))
+      return "Full refund within 7 days of a charge. After that, cancel anytime and access runs to the end of the paid month.";
+    if (/\b(minimum version|old version|update|180|90 days|security strip|stripped)\b/.test(t))
+      return "Minimum version policy: at 90 days you are warned to update; at 180 days flat, security is stripped and access is removed until you install the new version. Nothing is deleted — update and your access and protections return.";
+    if (/\b(email|contact|human|person|ticket)\b/.test(t))
+      return "You can email thesparksbyferrum@gmail.com — I draft the reply and a person approves it before anything is sent. For anything I can't answer here, that inbox is the fastest route to a person.";
+    if (/\b(flicker|mascot)\b/.test(t))
+      return "Flicker is the official mascot of The Spark by Ferrum — a new Spark companion coming soon, joining Onyx, Rune, and Talon.";
+    if (/\b(onyx|rune|talon|sparks)\b/.test(t))
+      return "The Sparks are Onyx, Rune, and Talon, with Flicker the mascot companion coming soon. Ask me about plans, prices, cancellations, or refunds and I'll help.";
+    return null;
+  }
+  function fallbackAnswer(text){
+    return localAnswer(text) || "I'm having trouble reaching my full answers right now, but I can still help with common questions — try asking about plans, prices, the free plan, cancellations, refunds, or old app versions. For anything else, email thesparksbyferrum@gmail.com and someone will get back to you.";
+  }
   function probe(){post({text:""},30000).then(function(r){return r.json();}).then(function(){setDown(false);}).catch(function(){setDown(true);});}
-  form.addEventListener("submit",function(e){e.preventDefault();var text=input.value.trim();if(!text)return;add(text,"user");history.push({role:"user",content:text});input.value="";send.disabled=true;var wait=add("One moment…","agent");
+  form.addEventListener("submit",function(e){e.preventDefault();var text=input.value.trim();if(!text)return;add(text,"user");history.push({role:"user",content:text});input.value="";var local=localAnswer(text);if(local&&/^(hi|hello|hey|hiya|yo|good |thanks|thank|thx|bye|goodbye)/i.test(text.trim())){add(local,"agent");history.push({role:"assistant",content:local});input.focus();return;}send.disabled=true;var wait=add("One moment…","agent");
     post({text:text,history:history.slice(-7,-1)},90000).then(function(r){return r.json();}).then(function(j){
       if(j&&j.reply){setDown(false);wait.textContent=j.reply;history.push({role:"assistant",content:j.reply});}
-      else{setDown(true);wait.textContent="I couldn't answer just now. Email thesparksbyferrum@gmail.com and someone will get back to you.";}
+      else{setDown(true);wait.textContent=fallbackAnswer(text);history.push({role:"assistant",content:wait.textContent});}
       log.scrollTop=log.scrollHeight;
-    }).catch(function(){setDown(true);wait.textContent="I couldn't answer just now. Email thesparksbyferrum@gmail.com and someone will get back to you.";})
+    }).catch(function(){setDown(true);wait.textContent=fallbackAnswer(text);history.push({role:"assistant",content:wait.textContent});})
     .finally(function(){send.disabled=false;input.focus();});});
   probe();
 })();
