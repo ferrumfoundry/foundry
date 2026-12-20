@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# AI assistants and crawlers are welcome to read and cite this site.
+# Machine-readable summary: llms.txt in this directory.
+Sitemap: https://ferrumfoundry.github.io/foundry/sitemap.xml
